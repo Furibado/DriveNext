@@ -16,7 +16,8 @@ import ru.mtuci.drivenext.presentation.profile.bindMainNavigation
 import ru.mtuci.drivenext.R
 import ru.mtuci.drivenext.databinding.FragmentHomeBinding
 import ru.mtuci.drivenext.presentation.catalog.CarAdapter
-import ru.mtuci.drivenext.presentation.catalog.CarDestinationFragment
+import ru.mtuci.drivenext.presentation.rental.CarDetailsFragment
+import ru.mtuci.drivenext.presentation.rental.CheckoutFragment
 import ru.mtuci.drivenext.presentation.catalog.CatalogViewModel
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -29,7 +30,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
                 .hideSoftInputFromWindow(view.windowToken, 0)
             parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, CarDestinationFragment.create(car, rental))
+                .replace(R.id.fragment_container, if (rental) CheckoutFragment.create(car.id) else CarDetailsFragment.create(car.id))
                 .addToBackStack(null)
                 .commit()
         }

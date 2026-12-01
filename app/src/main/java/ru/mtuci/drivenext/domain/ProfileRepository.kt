@@ -9,7 +9,9 @@ data class UserProfile(
     val googleEmail: String,
     val avatarPath: String,
     val googleAvatarUrl: String,
-    val hasRegistration: Boolean
+    val hasRegistration: Boolean,
+    val driverName: String = name,
+    val licenseNumber: String = ""
 )
 
 interface ProfileRepository {

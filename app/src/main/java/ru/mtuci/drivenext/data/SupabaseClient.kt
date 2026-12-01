@@ -14,11 +14,14 @@ internal class SupabaseClient(context: Context) {
     private val connectionRepository = ConnectionRepositoryImpl(context)
     private val sessions = AuthSessionStore(context)
     private val refreshLock = Mutex()
+    var currentUserId: String? = null
+        private set
     private var accessToken: String? = null
     private var expiresAt = 0L
 
     fun saveSession(session: JSONObject) {
         sessions.save(session.getString("refresh_token"))
+        currentUserId = session.getJSONObject("user").getString("id")
         accessToken = session.getString("access_token")
         expiresAt = System.currentTimeMillis() + session.optLong("expires_in", 3600) * 1000
     }
@@ -54,6 +57,7 @@ internal class SupabaseClient(context: Context) {
                 refreshLock.withLock {
                     sessions.clear()
                     accessToken = null
+                    currentUserId = null
                     expiresAt = 0L
                 }
             }

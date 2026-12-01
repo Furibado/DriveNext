@@ -135,6 +135,31 @@ class MainActivity : AppCompatActivity() {
             .addToBackStack("settings").commit()
     }
 
+    fun openFavorites() {
+        if (supportFragmentManager.findFragmentById(R.id.fragment_container) is ru.mtuci.drivenext.presentation.rental.FavoritesFragment) return
+        val existing = (0 until supportFragmentManager.backStackEntryCount).any {
+            supportFragmentManager.getBackStackEntryAt(it).name == "favorites"
+        }
+        if (existing) supportFragmentManager.popBackStackImmediate("favorites", 0)
+        else supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, ru.mtuci.drivenext.presentation.rental.FavoritesFragment())
+            .addToBackStack("favorites").commit()
+    }
+
+    fun openBookings() {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, ru.mtuci.drivenext.presentation.rental.BookingsFragment())
+            .addToBackStack(null).commit()
+    }
+
+    fun openBookingSuccess(id: Long) {
+        if (supportFragmentManager.isStateSaved) return
+        supportFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        show(ru.mtuci.drivenext.presentation.rental.BookingSuccessFragment().apply {
+            arguments = bundleOf("booking_id" to id)
+        })
+    }
+
     fun openLoginAfterLogout() {
         pendingSessionResult = null
         session.result.value = null

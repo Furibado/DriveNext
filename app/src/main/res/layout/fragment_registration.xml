@@ -11,7 +11,7 @@
                 android:textColor="@color/brand_dark" />
             <ImageButton android:id="@+id/back" android:layout_width="48dp" android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Назад"
-                android:src="@drawable/ic_auth_back" />
+                android:src="@drawable/ic_navigation_back" />
         </FrameLayout>
         <LinearLayout android:id="@+id/account" android:layout_width="match_parent"
     android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">

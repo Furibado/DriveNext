@@ -20,7 +20,7 @@ internal class ProfileRepositoryImpl(context: Context, private val client: Supab
     override suspend fun getProfile(): UserProfile = withContext(Dispatchers.IO) {
         val user = JSONObject(client.authorizedGet("/auth/v1/user"))
         val id = UUID.fromString(user.getString("id")).toString()
-        val rows = JSONArray(client.authorizedGet("/rest/v1/registration_profiles?user_id=eq.$id&select=given_name,surname,gender,avatar_path"))
+        val rows = JSONArray(client.authorizedGet("/rest/v1/registration_profiles?user_id=eq.$id&select=given_name,surname,patronymic,gender,avatar_path,license_number"))
         val row = rows.optJSONObject(0)
         val metadata = user.optJSONObject("user_metadata") ?: JSONObject()
         val identities = user.optJSONArray("identities") ?: JSONArray()
@@ -33,7 +33,10 @@ internal class ProfileRepositoryImpl(context: Context, private val client: Supab
         UserProfile(id, name, user.optString("email"), user.optString("created_at"),
             row?.optString("gender").orEmpty(), google?.optJSONObject("identity_data")?.optString("email").orEmpty(),
             row?.optString("avatar_path")?.takeUnless { it == "null" }.orEmpty().ifBlank { metadata.optString("avatar_path") },
-            metadata.optString("avatar_url").ifBlank { metadata.optString("picture") }, row != null)
+            metadata.optString("avatar_url").ifBlank { metadata.optString("picture") }, row != null,
+            listOf(row?.optString("surname").orEmpty(), row?.optString("given_name").orEmpty(),
+                row?.optString("patronymic")?.takeUnless { it == "null" }.orEmpty()).filter { it.isNotBlank() }
+                .joinToString(" ").ifBlank { name }, row?.optString("license_number").orEmpty())
     }
 
     override suspend fun getAvatar(profile: UserProfile): ByteArray? = withContext(Dispatchers.IO) {

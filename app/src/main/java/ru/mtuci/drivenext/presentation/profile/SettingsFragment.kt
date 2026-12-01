@@ -19,7 +19,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             parentFragmentManager.beginTransaction().replace(R.id.fragment_container, ProfileFragment())
                 .addToBackStack(null).commit()
         }
-        binding.bookings.setOnClickListener { openDestination(false) }
+        binding.bookings.setOnClickListener { (requireActivity() as ru.mtuci.drivenext.MainActivity).openBookings() }
         binding.connectCar.setOnClickListener { openDestination(true) }
         for ((row, title) in listOf(binding.theme to R.string.settings_theme,
             binding.notifications to R.string.settings_notifications,

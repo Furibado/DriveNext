@@ -14,4 +14,8 @@ data class Car(
 
 interface CarRepository {
     suspend fun getCars(query: String = ""): List<Car>
+    suspend fun getDetails(id: String): CarDetails
 }
+
+data class CarDetails(val car: Car, val address: String, val description: String,
+    val insurancePerDay: BigDecimal, val deposit: BigDecimal)
